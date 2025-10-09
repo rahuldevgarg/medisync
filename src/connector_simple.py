@@ -87,3 +87,6 @@ class MediSyncConnector:
     """MediSync Healthcare IoT Data Connector."""
     schema = schema
     update = update
+
+# Export the connector instance
+connector = MediSyncConnector

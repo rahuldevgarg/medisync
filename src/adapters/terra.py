@@ -125,10 +125,9 @@ class TerraAdapter(HealthDataAdapter):
                     )
                     continue
                     
-        # Update state
-        new_state = state.copy()
-        new_state["last_sync_timestamp"] = end_date.isoformat()
-        return new_state
+        # Update state - store in instance variable for caller to retrieve
+        self._last_state = state.copy()
+        self._last_state["last_sync_timestamp"] = end_date.isoformat()
     
     async def _get_users(self, client: httpx.AsyncClient) -> List[Dict[str, Any]]:
         """Get list of connected Terra users."""

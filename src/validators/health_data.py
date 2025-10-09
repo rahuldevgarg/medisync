@@ -168,6 +168,11 @@ class HealthDataValidator:
             "validation_warnings": 0
         }
     
+    @property
+    def metric_ranges(self) -> Dict[MetricType, Tuple[float, float]]:
+        """Get the valid ranges for metrics."""
+        return self.VALID_RANGES.copy()
+    
     def validate_batch(self, metrics: list[HealthMetric]) -> list[HealthMetric]:
         """Validate a batch of metrics.
         

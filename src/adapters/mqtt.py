@@ -194,11 +194,10 @@ class MQTTAdapter(HealthDataAdapter):
             
         logger.info("mqtt_sync_completed", messages_processed=processed)
         
-        # Update state
-        new_state = state.copy()
-        new_state["last_sync_timestamp"] = datetime.now().isoformat()
-        new_state["messages_processed"] = processed
-        return new_state
+        # Update state - store in instance variable for caller to retrieve
+        self._last_state = state.copy()
+        self._last_state["last_sync_timestamp"] = datetime.now().isoformat()
+        self._last_state["messages_processed"] = processed
     
     def _parse_message(self, msg: Dict[str, Any]) -> Optional[HealthMetric]:
         """Parse MQTT message into HealthMetric.
