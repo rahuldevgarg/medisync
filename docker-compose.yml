@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  medisync:
+    build: .
+    container_name: medisync-connector
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - FIVETRAN_API_KEY=${FIVETRAN_API_KEY}
+      - TERRA_API_KEY=${TERRA_API_KEY}
+      - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+      - ${GOOGLE_APPLICATION_CREDENTIALS}:/app/credentials.json:ro
+    depends_on:
+      - redis
+      - mosquitto
+    networks:
+      - medisync-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: medisync-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - medisync-network
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: medisync-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    networks:
+      - medisync-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: medisync-postgres
+    environment:
+      - POSTGRES_DB=medisync
+      - POSTGRES_USER=medisync
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-medisync123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - medisync-network
+    restart: unless-stopped
+
+networks:
+  medisync-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  mosquitto-data:
+  mosquitto-log:
+  postgres-data:
