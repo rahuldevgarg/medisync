@@ -1,0 +1,25 @@
+name: Commit Message Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      
+      - name: Check commit messages
+        run: |
+          # Check for AI attribution patterns
+          git log --format=%B -n 10 | grep -i -E "(claude|ai.generated|co.authored.*ai|generated.with.*ai|ai.assist)" && {
+            echo "❌ ERROR: Found AI attribution in commit messages"
+            echo "Please remove any AI references from commits"
+            exit 1
+          } || {
+            echo "✅ Commit messages are clean"
+          }

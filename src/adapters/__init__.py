@@ -2,5 +2,6 @@
 
 from .base import HealthDataAdapter
 from .terra import TerraAdapter
+from .mqtt import MQTTAdapter
 
-__all__ = ["HealthDataAdapter", "TerraAdapter"]
+__all__ = ["HealthDataAdapter", "TerraAdapter", "MQTTAdapter"]

@@ -1,0 +1,11 @@
+# Google Cloud dependencies (separate to avoid conflicts)
+# Install with: pip install -r requirements-gcp.txt
+
+# Use newer versions that are compatible with protobuf 6.x
+google-cloud-bigquery>=3.25.0
+google-cloud-aiplatform>=1.70.0
+google-cloud-storage>=2.18.0
+
+# Additional Google Cloud tools
+google-cloud-logging>=3.11.0
+google-cloud-monitoring>=2.24.0
